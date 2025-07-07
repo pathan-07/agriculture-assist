@@ -307,4 +307,4 @@ test_plan:
 
 agent_communication:
   - agent: "main"
-    message: "Successfully built complete KrishiMitra AI-powered agriculture advisory system with Google Gemini integration. All backend APIs and frontend interfaces implemented with mobile-first design. Ready for comprehensive backend testing to verify all AI capabilities are working correctly."
+    message: "Updated KrishiMitra system to use Gemini 1.5 Flash model instead of 2.0 Flash. All backend APIs updated. Ready for comprehensive testing to verify all AI capabilities work correctly with the new model."
