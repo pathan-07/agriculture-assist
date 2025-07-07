@@ -2,30 +2,13 @@ import requests
 import json
 import base64
 import os
-import pytest
 import uuid
-from dotenv import load_dotenv
-import logging
 from PIL import Image
 import io
+import time
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-# Load environment variables
-load_dotenv('/app/backend/.env')
-
-# Get backend URL from frontend .env
-with open('/app/frontend/.env', 'r') as f:
-    for line in f:
-        if line.startswith('REACT_APP_BACKEND_URL='):
-            BACKEND_URL = line.strip().split('=')[1].strip('"\'')
-            break
-
-# Ensure the URL doesn't have quotes
-BACKEND_URL = BACKEND_URL.strip('"\'')
-API_URL = f"{BACKEND_URL}/api"
+# Use local backend URL for testing
+API_URL = "http://localhost:8001/api"
 
 print(f"Testing against API URL: {API_URL}")
 
