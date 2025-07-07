@@ -249,20 +249,65 @@ def test_problems_api():
 if __name__ == "__main__":
     print("Starting KrishiMitra Backend API Tests...")
     
-    try:
-        test_root_endpoint()
-        test_gemini_integration()
-        test_text_analysis_english()
-        test_text_analysis_hindi()
-        test_image_analysis()
-        test_voice_analysis()
-        test_location_recommendations()
-        session_id = test_chat_single_message()
-        test_chat_conversation()
-        test_chat_history()
-        test_problems_api()
-        
+    # Dictionary to track test results
+    test_results = {}
+    
+    # Test root endpoint
+    test_results["Root Endpoint"] = test_root_endpoint()
+    time.sleep(1)  # Add a small delay between tests
+    
+    # Test Gemini integration
+    test_results["Gemini Integration"] = test_gemini_integration()
+    time.sleep(1)
+    
+    # Test text analysis (English)
+    test_results["Text Analysis (English)"] = test_text_analysis_english()
+    time.sleep(1)
+    
+    # Test text analysis (Hindi)
+    test_results["Text Analysis (Hindi)"] = test_text_analysis_hindi()
+    time.sleep(1)
+    
+    # Test image analysis
+    test_results["Image Analysis"] = test_image_analysis()
+    time.sleep(1)
+    
+    # Test voice analysis
+    test_results["Voice Analysis"] = test_voice_analysis()
+    time.sleep(1)
+    
+    # Test location recommendations
+    test_results["Location Recommendations"] = test_location_recommendations()
+    time.sleep(1)
+    
+    # Test chat (single message)
+    session_id, test_results["Chat (Single Message)"] = test_chat_single_message()
+    time.sleep(1)
+    
+    # Test chat (conversation)
+    conv_session_id, test_results["Chat (Conversation)"] = test_chat_conversation()
+    time.sleep(1)
+    
+    # Test chat history
+    if session_id:
+        test_results["Chat History"] = test_chat_history(session_id)
+    else:
+        test_results["Chat History"] = test_chat_history()
+    time.sleep(1)
+    
+    # Test problems API
+    test_results["Problems API"] = test_problems_api()
+    
+    # Print summary
+    print("\n=== TEST RESULTS SUMMARY ===")
+    all_passed = True
+    for test_name, result in test_results.items():
+        status = "✅ PASSED" if result else "❌ FAILED"
+        if not result:
+            all_passed = False
+        print(f"{test_name}: {status}")
+    
+    if all_passed:
         print("\n🎉 All tests passed successfully! The KrishiMitra backend is working correctly.")
-    except Exception as e:
-        print(f"\n❌ Test failed: {str(e)}")
-        raise
+    else:
+        print("\n❌ Some tests failed. Please check the logs for details.")
