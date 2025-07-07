@@ -108,7 +108,7 @@ async def analyze_text_problem(text: str, crop_type: str, language: str = "engli
             api_key=get_gemini_key(),
             session_id=f"text-analysis-{uuid.uuid4()}",
             system_message=f"You are KrishiMitra, an expert AI agricultural advisor. Analyze crop problems and provide practical solutions for farmers. Always respond in {language} if requested. Consider location: {location or 'general'}"
-        ).with_model("gemini", "gemini-2.0-flash")
+        ).with_model("gemini", "gemini-1.5-flash")
         
         user_message = UserMessage(
             text=f"Crop: {crop_type}\nLocation: {location or 'Not specified'}\nProblem: {text}\n\nPlease provide:\n1. Problem classification (disease/pest/nutrient/water/environmental)\n2. Severity assessment\n3. Detailed treatment recommendations\n4. Prevention measures\n5. Estimated timeline for recovery"
