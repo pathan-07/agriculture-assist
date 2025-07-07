@@ -127,7 +127,7 @@ backend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Implemented /analyze-text endpoint with Hindi/English support, sentiment analysis, and crop problem classification using Gemini 2.0 Flash."
+        comment: "Implemented /analyze-text endpoint with Hindi/English support, sentiment analysis, and crop problem classification using Gemini 1.5 Flash model."
 
   - task: "Image Analysis API - Disease Detection"
     implemented: true
