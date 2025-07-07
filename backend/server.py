@@ -164,7 +164,7 @@ async def analyze_sentiment(text: str, language: str = "english"):
             api_key=get_gemini_key(),
             session_id=f"sentiment-{uuid.uuid4()}",
             system_message="You are a sentiment analysis expert for agricultural feedback. Analyze farmer messages for sentiment and urgency."
-        ).with_model("gemini", "gemini-2.0-flash")
+        ).with_model("gemini", "gemini-1.5-flash")
         
         user_message = UserMessage(
             text=f"Analyze the sentiment and urgency of this farmer message (language: {language}): {text}\n\nProvide:\n1. Sentiment: positive/negative/neutral\n2. Urgency level: low/medium/high/critical\n3. Emotional indicators\n4. Recommended response approach"
