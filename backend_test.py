@@ -8,24 +8,8 @@ import io
 import time
 import sys
 
-# Get the backend URL from frontend/.env
-def get_backend_url():
-    try:
-        with open('/app/frontend/.env', 'r') as f:
-            for line in f:
-                if line.startswith('REACT_APP_BACKEND_URL='):
-                    return line.strip().split('=')[1].strip('"\'')
-    except Exception as e:
-        print(f"Error reading REACT_APP_BACKEND_URL: {e}")
-        return None
-
-# Use the backend URL from frontend/.env
-BACKEND_URL = get_backend_url()
-if not BACKEND_URL:
-    print("ERROR: Could not find REACT_APP_BACKEND_URL in frontend/.env")
-    sys.exit(1)
-
-API_URL = f"{BACKEND_URL}/api"
+# Use local backend URL for testing
+API_URL = "http://localhost:8001/api"
 print(f"Testing against API URL: {API_URL}")
 
 # Test data
