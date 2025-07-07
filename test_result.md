@@ -115,7 +115,7 @@ backend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Integrated emergentintegrations library with Gemini API key AIzaSyArNhTmbJyB4uwo3n23_EAYO9JjyKGwdaI. Added comprehensive AI analysis functions."
+        comment: "Updated model to gemini-1.5-flash. Integrated emergentintegrations library with Gemini API key. Added comprehensive AI analysis functions."
 
   - task: "Text Analysis API - Crop Problem Classification"
     implemented: true
