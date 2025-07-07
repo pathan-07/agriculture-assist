@@ -135,7 +135,7 @@ async def analyze_crop_image(image_data: str, crop_type: str, location: str = No
             api_key=get_gemini_key(),
             session_id=f"image-analysis-{uuid.uuid4()}",
             system_message=f"You are an expert plant pathologist AI. Analyze crop images for diseases, pests, and health issues. Provide detailed diagnosis and treatment recommendations. Consider location: {location or 'general'}"
-        ).with_model("gemini", "gemini-2.0-flash")
+        ).with_model("gemini", "gemini-1.5-flash")
         
         crop_image = FileContentWithMimeType(
             file_path=temp_file_path,
