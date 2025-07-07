@@ -34,30 +34,44 @@ def create_test_image():
 
 # Test root endpoint
 def test_root_endpoint():
-    response = requests.get(f"{API_URL}/")
-    assert response.status_code == 200
-    data = response.json()
-    assert "message" in data
-    assert "KrishiMitra" in data["message"]
-    print("✅ Root endpoint test passed")
+    try:
+        print(f"Testing root endpoint: {API_URL}/")
+        response = requests.get(f"{API_URL}/")
+        print(f"Status code: {response.status_code}")
+        print(f"Response: {response.text}")
+        assert response.status_code == 200
+        data = response.json()
+        assert "message" in data
+        assert "KrishiMitra" in data["message"]
+        print("✅ Root endpoint test passed")
+        return True
+    except Exception as e:
+        print(f"❌ Root endpoint test failed: {str(e)}")
+        return False
 
 # Test Google Gemini Integration Setup
 def test_gemini_integration():
-    # We'll test this indirectly through the text analysis endpoint
-    # since there's no direct endpoint to test just the Gemini integration
-    response = requests.post(
-        f"{API_URL}/analyze-text",
-        json={
-            "text": "Test message for Gemini integration",
-            "crop_type": "wheat",
-            "language": "english"
-        }
-    )
-    assert response.status_code == 200
-    data = response.json()
-    assert "analysis" in data
-    assert len(data["analysis"]) > 0
-    print("✅ Google Gemini Integration test passed")
+    try:
+        print(f"Testing Gemini integration via text analysis")
+        response = requests.post(
+            f"{API_URL}/analyze-text",
+            json={
+                "text": "Test message for Gemini integration",
+                "crop_type": "wheat",
+                "language": "english"
+            }
+        )
+        print(f"Status code: {response.status_code}")
+        print(f"Response: {response.text[:200]}...")  # Print first 200 chars
+        assert response.status_code == 200
+        data = response.json()
+        assert "analysis" in data
+        assert len(data["analysis"]) > 0
+        print("✅ Google Gemini Integration test passed")
+        return True
+    except Exception as e:
+        print(f"❌ Google Gemini Integration test failed: {str(e)}")
+        return False
 
 # Test Text Analysis API - English
 def test_text_analysis_english():
